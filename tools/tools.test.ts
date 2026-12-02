@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { checkAgainstLog } from "./answers.ts";
 import { parseSubmitResponse } from "./aoc-client.ts";
 import { parseCalendarDays, parseDay, todaysPuzzle } from "./calendar.ts";
-import { extractAnswerHints, extractExample, htmlToMarkdown } from "./puzzle.ts";
+import { extractAnswerHints, extractExample, hasPartTwo, htmlToMarkdown, markdownHasPartTwo } from "./puzzle.ts";
 
 const wrap = (p: string) => `<html><body><main><article><p>${p}</p></article></main></body></html>`;
 
@@ -68,4 +68,13 @@ test("checkAgainstLog", () => {
   assert.equal(checkAgainstLog(log, "5").ok, false);
   assert.equal(checkAgainstLog(log, "60").ok, false);
   assert.equal(checkAgainstLog({ correct: "7", wrong: [] }, "8").ok, false);
+});
+
+test("puzzle: del 2 gjenkjennes i html og markdown", () => {
+  const two = PUZZLE + `<article class="day-desc"><h2 id="part2">--- Part Two ---</h2><p>Now <code><em>7</em></code>.</p></article>`;
+  assert.equal(hasPartTwo(PUZZLE), false);
+  assert.equal(hasPartTwo(two), true);
+  assert.deepEqual(extractAnswerHints(two), ["42", "7"]);
+  assert.equal(markdownHasPartTwo(htmlToMarkdown(PUZZLE)), false);
+  assert.equal(markdownHasPartTwo(htmlToMarkdown(two)), true);
 });

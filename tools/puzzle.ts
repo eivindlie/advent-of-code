@@ -26,6 +26,16 @@ function convert(article: string): string {
   return s.replace(/\n{3,}/g, "\n\n").trim();
 }
 
+/** Har siden del 2? (Vises bare innlogget og etter at del 1 er løst.) */
+export function hasPartTwo(html: string): boolean {
+  return articles(html).length > 1;
+}
+
+/** Har en tidligere generert puzzle.md del 2? */
+export function markdownHasPartTwo(md: string): boolean {
+  return /^## Part Two$/m.test(md);
+}
+
 /** Alle `<article class="day-desc">` (del 1, og del 2 hvis synlig) som én markdown-fil. */
 export function htmlToMarkdown(html: string): string {
   return articles(html).map(convert).join("\n\n---\n\n") + "\n";
