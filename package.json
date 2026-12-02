@@ -1,0 +1,22 @@
+{
+  "name": "advent-of-code",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node tools/cli.ts run",
+    "dev": "node tools/cli.ts dev",
+    "new": "node tools/cli.ts new",
+    "sync": "node tools/cli.ts sync",
+    "submit": "node tools/cli.ts submit",
+    "test": "node tools/test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

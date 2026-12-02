@@ -1,0 +1,11 @@
+node_modules/
+.env
+.DS_Store
+
+# Oppgaveinnhold hører ikke hjemme i git (AoC ber om det). `pnpm sync` gjenskaper det.
+**/input.txt
+**/puzzle.md
+**/example*.txt
+
+# Lokal cache + svarlogg
+.aoc-cache/
