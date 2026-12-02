@@ -10,7 +10,7 @@ const example = existsSync(examplePath)
   : undefined;
 
 // Fyll inn forventet svar for eksempelet for å aktivere testene.
-// Forslag fra oppgaveteksten (heuristikk – verifiser selv): del 1 = 186276, del 2 = ?
+// Forslag fra oppgaveteksten (heuristikk – verifiser selv): del 1 = 186276, del 2 = 193050
 const expected: { part1?: number | string; part2?: number | string } = {
   part1: undefined,
   part2: undefined,
